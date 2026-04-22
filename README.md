@@ -34,6 +34,17 @@ uv run pyinstaller main.spec
 # output: dist/main.exe
 ```
 
+## Creating a release
+
+Releases are built automatically by GitHub Actions when a version tag is pushed.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow builds `dist/main.exe` on `windows-latest` and uploads it to a GitHub Release named after the tag.
+
 ## Output
 
 ```

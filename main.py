@@ -1,7 +1,13 @@
 import os
+import sys
 import fitz  # PyMuPDF
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# When running as a PyInstaller EXE, __file__ points to the temp extraction dir.
+# sys.executable points to the actual EXE, so dirname gives the folder it lives in.
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -53,3 +59,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    input("\nDone. Press Enter to exit...")
